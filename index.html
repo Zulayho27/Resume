@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeFlow - Kreativ Oqim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wizard-container">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <form id="resume-form">
+            
+            <div class="wizard-step active">
+                <h2 class="step-title">Keling, tanishaylik</h2>
+                <p class="step-subtitle">Avval asosiy ma'lumotlaringiz.</p>
+                <div class="form-group">
+                    <label for="full-name">To'liq ismingiz</label>
+                    <input type="text" id="full-name" placeholder="Masalan, Ali Valiyev" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-title">Lavozimingiz</label>
+                    <input type="text" id="job-title" placeholder="Masalan, Frontend Dasturchi" required>
+                </div>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+            <div class="wizard-step">
+                <h2 class="step-title">Suratingizni yuklang</h2>
+                <p class="step-subtitle">Eng chiroyli profilingizni tanlang.</p>
+                <div class="form-group file-upload-group">
+                    <img src="images/avatar.png" id="photo-preview" alt="Surat namoyishi">
+                    
+                    <input type="file" id="profile-photo" accept="image/*">
+                    
+                    <label for="profile-photo" class="btn file-upload-label">
+                        🖼️ Rasm tanlash
+                    </label>
+                </div>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+            <div class="wizard-step">
+                <h2 class="step-title">Siz haqingizda</h2>
+                <p class="step-subtitle">Qisqacha, ammo kuchli tavsif (Profil Summary).</p>
+                <div class="form-group">
+                    <label for="profile-summary">Profil tavsifi (Men haqimda)</label>
+                    <textarea id="profile-summary" rows="5" placeholder="Men 3 yillik tajribaga ega..."></textarea>
+                </div>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2 class="step-title">Sizning Superkuchlaringiz</h2>
+                <p class="step-subtitle">Ko'nikma va tillaringiz (vergul bilan ajrating).</p>
+                <div class="form-group">
+                    <label for="skills">Ko'nikmalar (Skills)</label>
+                    <input type="text" id="skills" placeholder="React, Node.js, Figma, JavaScript">
+                </div>
+                <div class="form-group">
+                    <label for="languages">Tillar</label>
+                    <input type="text" id="languages" placeholder="O'zbek, Ingliz, Rus">
+                </div>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2 class="step-title">Ish tajribangiz</h2>
+                <p class="step-subtitle">Qayerlarda ishlagansiz?</p>
+                <div id="experience-container">
+                    </div>
+                <button type="button" class="btn add-button" id="add-experience">+ Yana ish joyi qo'shish</button>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2 class="step-title">Ta'lim</h2>
+                <p class="step-subtitle">Qayerlarda o'qigansiz?</p>
+                <div id="education-container">
+                    </div>
+                <button type="button" class="btn add-button" id="add-education">+ Yana o'quv joyi qo'shish</button>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+            
+            <div class="wizard-step">
+                <h2 class="step-title">Proyektlaringiz</h2>
+                <p class="step-subtitle">Eng zo'r ishlaringizni ko'rsating.</p>
+                <div id="projects-container">
+                    </div>
+                <button type="button" class="btn add-button" id="add-project">+ Yana proyekt qo'shish</button>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="button" class="btn btn-next">Keyingisi &rarr;</button>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2 class="step-title">Deyarli Tayyor!</h2>
+                <p class="step-subtitle">Siz bilan qanday bog'lanish mumkin?</p>
+                <div class="form-group">
+                    <label for="phone">Telefon raqam</label>
+                    <input type="tel" id="phone" placeholder="+998 9X 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="sizning@emailingiz.com">
+                </div>
+                 <div class="form-group">
+                    <label for="website">Veb-sayt (yoki Portfolio)</label>
+                    <input type="text" id="website" placeholder="sizning-saytingiz.uz">
+                </div>
+                 <div class="form-group">
+                    <label for="address">Manzil</label>
+                    <input type="text" id="address" placeholder="Toshkent, O'zbekiston">
+                </div>
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-prev">&larr; Orqaga</button>
+                    <button type="submit" class="btn cta-button">
+                        Ma'lumotlarni Saqlash &rarr;
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="wizard.js"></script>
+    <script src="dynamic-form.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+</html>

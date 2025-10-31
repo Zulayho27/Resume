@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizning Rezyumeyingiz - Korporativ dizayn</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------- CSS STILARI BOSHLANISHI ---------- */
+        :root {
+            --primary-blue: #0d47a1; /* To'q ko'k */
+            --secondary-blue: #1976d2; /* O'rta ko'k */
+            --light-blue-bg: #e3f2fd; /* Och ko'k fon */
+            --text-dark: #212121;
+            --text-light: #ffffff;
+            --text-muted: #5f6368;
+            --border-color: #bbdefb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #e8eaf6; /* Sahifaning tashqi foni */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* 2. Asosiy Konteyner */
+        .resume-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            min-height: 1100px;
+            background-color: #ffffff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* 3. Chap tomon (Sidebar) */
+        .sidebar {
+            width: 36%;
+            background: linear-gradient(180deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative; /* Bezaklar uchun */
+        }
+
+        /* Sidebar foni uchun bezak (chiziqlar) */
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 150px;
+            height: 150px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18.2l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zM11 46.2l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zM11 74.2l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1zm28 0l7.1 7.1-7.1 7.1-7-7.1 7-7.1z' fill='%23FFFFFF' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+
+        .profile-photo-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 2.5rem auto;
+            border: 5px solid var(--text-light);
+            background-color: var(--secondary-blue);
+            padding: 5px;
+            position: relative;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .sidebar-section h3 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Kontakt */
+        #contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        #contact-list li {
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            word-break: break-all;
+        }
+        #contact-list .icon {
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Ta'lim */
+        #education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .education-item h4 { /* Mutaxassislik */
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .education-item .school { /* Universitet */
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--border-color);
+            margin-bottom: 0.25rem;
+        }
+         .education-item .year { /* Yil */
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--border-color);
+            font-style: italic;
+        }
+
+        /* Ko'nikmalar (Expertise) va Tillar */
+        #skills-list,
+        #languages-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        #skills-list li,
+        #languages-list li {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.75rem;
+        }
+        #skills-list li::before,
+        #languages-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            top: 0;
+            background-color: var(--secondary-blue);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            border: 1px solid var(--text-light);
+        }
+
+        /* 4. O'ng tomon (Asosiy tarkib) */
+        .main-content {
+            width: 64%;
+            background-color: #ffffff;
+            padding: 3rem;
+            padding-top: 4rem;
+        }
+
+        .main-header {
+            margin-bottom: 3rem;
+        }
+
+        .name {
+            font-family: 'Lato', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .job-title {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            border-bottom: 3px solid var(--secondary-blue);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .main-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .main-section h3 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Profile */
+        .profile p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        /* Work Experience */
+        #experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            border-left: 3px solid var(--secondary-blue);
+            padding-left: 1.5rem;
+        }
+
+        .experience-item {
+            position: relative;
+        }
+        
+        /* Tajriba uchun nuqta (timeline) */
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -27px; /* padding-left + border-width / 2 */
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--secondary-blue);
+            border: 3px solid #fff;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-header h4 { /* Lavozim */
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .item-header .year { /* Yil */
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            padding-left: 1rem;
+            font-style: italic;
+        }
+
+        .company { /* Kompaniya */
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--secondary-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .experience-item ul { /* Tavsif (ro'yxat sifatida) */
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            padding-left: 1.25rem;
+        }
+        
+        /* References (Hozircha bo'sh, lekin joyi turibdi) */
+        #references-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .reference-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .reference-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+
+        /* Chop etish uchun maxsus stillar */
+        @media print {
+            body { background-color: #fff; padding: 0; }
+            .resume-wrapper { box-shadow: none; border-radius: 0; max-width: 100%; min-height: auto; }
+            .sidebar {
+                 width: 36%;
+                 background: linear-gradient(180deg, var(--primary-blue) 0%, var(--secondary-blue) 100%) !important;
+                 -webkit-print-color-adjust: exact;
+                 color-adjust: exact;
+                 color: #fff !important;
+            }
+            .sidebar::before { display: none; }
+            .main-content { width: 64%; padding: 3rem; }
+            .name, .main-section h3, .company {
+                color: var(--primary-blue) !important;
+            }
+            .job-title { border-bottom-color: var(--secondary-blue) !important; }
+            #experience-list { border-left-color: var(--secondary-blue) !important; }
+            .experience-item::before {
+                background-color: var(--secondary-blue) !important;
+                border-color: #fff !important;
+            }
+            /* Barcha fon va ranglar to'g'ri chop etilishi uchun */
+            * {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+        .print-button {
+            position: fixed; /* Sahifada qotib turadi */
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc); /* Bizning neon stilga mos rang */
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px; /* Yumaloq tugma */
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 194, 255, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 194, 255, 0.6);
+        }
+
+        /* ENG MUHIM QISM: Chop etishda tugmani yashirish */
+        @media print {
+            .print-button {
+                display: none !important;
+            }
+            /* Chop etishda rezyumening soyalarini olib tashlash */
+            .resume-wrapper {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        
+        <aside class="sidebar">
+            
+            <div class="profile-photo-container">
+                <img src="https://i.imgur.com/gAv84mY.png" alt="Profile Photo" class="profile-photo" data-field="profilePhoto"> 
+            </div>
+
+            <section class="sidebar-section contact">
+                <h3>Kontaktlar</h3>
+                <ul id="contact-list">
+                    <li>
+                        <span class="icon">📞</span>
+                        <span data-field="phone">+123-456-7890</span>
+                    </li>
+                    <li>
+                        <span class="icon">🌐</span>
+                        <span data-field="website">www.reallygreatsite.com</span>
+                    </li>
+                    <li>
+                        <span class="icon">✉️</span>
+                        <span data-field="email">hello@example.com</span>
+                    </li>
+                    <li>
+                        <span class="icon">📍</span>
+                        <span data-field="address">123 Anywhere St...</span>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="sidebar-section education">
+                <h3>Ta'lim</h3>
+                <div id="education-list">
+                    </div>
+            </section>
+            
+            <section class="sidebar-section expertise">
+                <h3>Ko'nikmalar</h3>
+                <ul id="skills-list">
+                    </ul>
+            </section>
+
+            <section class="sidebar-section language">
+                <h3>Tillar</h3>
+                <ul id="languages-list">
+                    </ul>
+            </section>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="main-header">
+                <h1 class="name" data-field="fullName">Murad Naser</h1>
+                <h2 class="job-title" data-field="jobTitle">Graphic Designer</h2>
+            </header>
+
+            <section class="main-section profile">
+                <h3>Profil</h3>
+                <p data-field="profileSummary">
+                    Bu yerda siz haqingizdagi ma'lumotlar bo'ladi...
+                </p>
+            </section>
+            <section class="main-section projects">
+                <h3>Proyektlar</h3>
+                <div id="projects-list">
+                    </div>
+            </section>
+            <section class="main-section experience">
+                <h3>Tajriba</h3>
+                <div id="experience-list">
+                    </div>
+                </section>
+        </main> 
+    </div>
+    <button class="print-button" id="download-btn" onclick="downloadPDF()">
+        🖨️ PDF Yuklab Olish
+    </button>
+    <script src="../populate.js"></script>
+    <script>
+        function downloadPDF() {
+            // Tugmani bosilmasin qilib qo'yamiz (ikki marta bosishni oldini olish)
+            const button = document.getElementById('download-btn');
+            button.innerHTML = "⏳ Yuklanmoqda...";
+            button.disabled = true;
+
+            // 1. Rezyumeni o'rab turgan asosiy elementni topamiz
+            const element = document.querySelector('.resume-wrapper');
+
+            // 2. Fayl nomini yaratamiz
+            // (Ismni rezyumedan o'qiymiz, agar topa olmasak 'Mening Rezyumem')
+            let fullName = "Mening_Rezyumem";
+            const nameElement = document.querySelector('[data-field="fullName"]');
+            if (nameElement && nameElement.textContent) {
+                fullName = nameElement.textContent.replace(/ /g, '_'); // Probellarni chiziqcha bilan almashtirish
+            }
+            const filename = `${fullName}_Resume.pdf`;
+
+            // 3. Konvertatsiya opsiyalari
+            const opt = {
+                margin:       0, // PDF da chekkada joy qoldirmaymiz
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 }, // Sifatli rasm
+                html2canvas:  { scale: 2 }, // Sifatni 2x oshirish
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' } // A4 format
+            };
+
+            // 4. Kutubxonani ishga tushiramiz
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Yuklab bo'lgandan keyin tugmani joyiga qaytaramiz
+                button.innerHTML = "💾 PDF Yuklab Olish";
+                button.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

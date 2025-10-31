@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-dark-1: #0F0C29;
+    --bg-dark-2: #302B63;
+    --bg-dark-3: #24243E;
+    --bg-glass: rgba(10, 10, 20, 0.75);
+    --text-light: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --accent-neon: #00C2FF; /* Yorqin elektr-moviy */
+    --border-color: rgba(0, 194, 255, 0.3);
+    --shadow-neon: 0 0 15px rgba(0, 194, 255, 0.5), 0 0 5px rgba(0, 194, 255, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark-1);
+    background-image: linear-gradient(135deg, var(--bg-dark-3) 0%, var(--bg-dark-1) 100%);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.wizard-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem 3rem;
+    overflow: hidden;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    width: 0%; /* JavaScript buni boshqaradi */
+    height: 100%;
+    background: linear-gradient(90deg, #00C2FF, #39FF14); /* Moviy -> Yashil */
+    border-radius: 4px;
+    transition: width 0.4s ease-out;
+}
+
+/* Qadamlar (Steps) */
+.wizard-step {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+.wizard-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+.step-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* Forma Elementlari */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--text-muted);
+    color: var(--text-light);
+    padding: 10px 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent-neon);
+    box-shadow: 0 5px 15px -5px var(--accent-neon);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Tugmalar (Buttons) */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+/* Barcha tugmalar uchun umumiy stil */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Keyingi / Saqlash tugmasi */
+.btn-next,
+.cta-button {
+    background: var(--accent-neon);
+    color: var(--bg-dark-1);
+    box-shadow: var(--shadow-neon);
+}
+.btn-next:hover,
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 194, 255, 0.7), 0 0 10px rgba(0, 194, 255, 0.9);
+}
+
+/* Orqaga tugmasi */
+.btn-prev {
+    background: transparent;
+    border: 2px solid var(--text-muted);
+    color: var(--text-muted);
+}
+.btn-prev:hover {
+    border-color: var(--accent-neon);
+    color: var(--accent-neon);
+}
+
+/* Yana qo'shish tugmasi (dynamic-form.js uchun) */
+.add-button {
+    background: rgba(0, 194, 255, 0.1);
+    border: 1px dashed var(--accent-neon);
+    color: var(--accent-neon);
+    width: 100%;
+    margin-top: 1rem;
+}
+.add-button:hover {
+    background: rgba(0, 194, 255, 0.2);
+}
+
+.dynamic-entry {
+    border: 1px dashed var(--border-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+.dynamic-entry h4 {
+    color: var(--accent-neon);
+    margin-bottom: 1rem;
+}
+/* ========================================= */
+/* style.css GA QO'SHILADIGAN YANGI STILLAR */
+/* ========================================= */
+
+/* Rasm yuklash stillari (index.html uchun) */
+.file-upload-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+#photo-preview {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid var(--border-color);
+    object-fit: cover;
+    background-color: var(--bg-dark-3);
+}
+
+/* Haqiqiy inputni yashirish */
+#profile-photo {
+    display: none;
+}
+
+/* Input 'label'ini tugmaga o'xshatish */
+.file-upload-label {
+    display: inline-block; /* 'a' tegiga o'xshashi uchun */
+    background: var(--accent-neon);
+    color: var(--bg-dark-1);
+    box-shadow: var(--shadow-neon);
+    cursor: pointer;
+}
+.file-upload-label:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 194, 255, 0.7), 0 0 10px rgba(0, 194, 255, 0.9);
+}
+
+/* ========================================= */
+/* Galereya stillari (templates.html uchun)  */
+/* ========================================= */
+
+.template-gallery {
+    display: grid;
+    /* BU SIZ AYTGAN MUAMMONI HAL QILADI: */
+    /* Avtomatik ravishda sig'gancha 300px'lik ustunlarga bo'ladi */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    margin: 2rem 0;
+}
+
+.template-card {
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-glass);
+    transition: all 0.3s ease;
+}
+
+.template-card:hover {
+    transform: scale(1.05);
+    border-color: var(--accent-neon);
+    box-shadow: 0 0 20px rgba(0, 194, 255, 0.4);
+}
+
+.template-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 1 / 1.41; /* A4 qog'oz nisbati */
+    object-fit: cover; /* Rasmni to'g'ri joylash uchun */
+    object-position: top center; /* Rezyumening tepsini ko'rsatish */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+    color: var(--text-light);
+    padding: 1rem;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.wizard-container.gallery-mode {
+    /* Biz uning maksimal kengligini 1400px gacha oshiramiz */
+    max-width: 1400px; 
+}

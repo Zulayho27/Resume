@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizning Rezyumeyingiz - Minimalist Zamonaviy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------- CSS STILARI BOSHLANISHI ---------- */
+        :root {
+            --primary-gray: #343a40; /* To'q kulrang */
+            --light-gray: #f8f9fa; /* Och kulrang fon */
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --border-light: #dee2e6;
+            --accent-color: #ced4da; /* Dekorativ rang */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f0f2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Konteyner */
+        .resume-wrapper {
+            width: 100%;
+            max-width: 900px;
+            min-height: 1100px;
+            background-color: var(--light-gray);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Ikki ustunli layout */
+            grid-template-rows: auto auto 1fr; /* Sarlavha, Rasm, Kontent */
+            padding: 2.5rem;
+            gap: 2rem 3rem;
+        }
+        
+        /* Chiziqlar */
+        .dot-line-decoration {
+            position: absolute;
+            background-color: var(--accent-color);
+            width: 1px;
+            z-index: 0;
+        }
+        .dot-line-decoration::before,
+        .dot-line-decoration::after {
+            content: ''; position: absolute;
+            width: 8px; height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%; left: -3.5px;
+        }
+        .decoration-left { top: 2rem; bottom: 2rem; left: 2rem; }
+        .decoration-left::before { top: 0; }
+        .decoration-left::after { bottom: 0; }
+        .decoration-right { top: 2rem; bottom: 2rem; right: 2rem; }
+        .decoration-right::before { top: 0; }
+        .decoration-right::after { bottom: 0; }
+
+        /* Sarlavha qismi */
+        .header-section {
+            grid-column: 1 / -1; 
+            text-align: center;
+            padding-bottom: 0; /* Rasmga joy ochamiz */
+            position: relative;
+            z-index: 1;
+        }
+        .job-category {
+            font-size: 1rem; font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .main-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem; font-weight: 700;
+            color: var(--primary-gray);
+            line-height: 1;
+        }
+        
+        /* Rasm */
+        .profile-photo-container {
+            grid-column: 1 / -1; /* Markazda */
+            width: 220px;
+            height: 220px;
+            border: 5px solid var(--accent-color);
+            border-radius: 5px;
+            margin: 0 auto; /* O'rtaga keltirish */
+            position: relative;
+            z-index: 2;
+            background-color: #fff;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-photo {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+        
+        /* Asosiy kontent */
+        .main-content-left, .main-content-right {
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .main-section {
+             margin-bottom: 2rem;
+        }
+        .main-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem; font-weight: 600;
+            color: var(--primary-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        /* About Me */
+        .about-me p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        
+        /* Education */
+        #education-list {
+            display: flex; flex-direction: column; gap: 1.5rem;
+        }
+        .education-item {
+            border-left: 2px solid var(--accent-color);
+            padding-left: 1rem;
+            position: relative;
+        }
+        .education-item::before {
+            content: ''; position: absolute;
+            left: -6px; top: 4px;
+            width: 10px; height: 10px;
+            background-color: var(--primary-gray);
+            border-radius: 50%;
+        }
+        .education-item .year-gpa {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.25rem;
+        }
+        .education-item h4 {
+            font-size: 1rem; font-weight: 600;
+            color: var(--primary-gray); margin-bottom: 0.25rem;
+        }
+        .education-item .degree, .education-item .school {
+            font-size: 0.95rem; font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* Experience & Projects */
+        #experience-list, #projects-list {
+            display: flex; flex-direction: column; gap: 2rem;
+        }
+        .experience-item h4, .project-item h4 {
+            font-size: 1.1rem; font-weight: 600;
+            color: var(--primary-gray); margin-bottom: 0.25rem;
+        }
+        .experience-item .duration-company, .project-item .year {
+            font-size: 0.95rem; color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+        .experience-item p, .project-item p {
+            font-size: 0.9rem; line-height: 1.6;
+            color: var(--text-muted);
+        }
+        .project-link {
+            font-size: 0.9rem; color: var(--primary-gray);
+            text-decoration: none; font-weight: 600;
+        }
+
+        /* Skills (YANGI QO'SHILDI) */
+        #skills-list {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap; /* Teglar yonma-yon */
+            gap: 8px;
+        }
+        #skills-list li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background-color: #fff;
+            border: 1px solid var(--border-light);
+            padding: 5px 12px;
+            border-radius: 4px;
+        }
+        
+        /* Contact */
+        #contact-list {
+            list-style: none; padding-left: 0;
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        #contact-list li {
+            font-size: 0.95rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 10px;
+        }
+        #contact-list .icon { color: var(--primary-gray); font-size: 1.1rem; }
+
+        /* Chop etish */
+        @media print { /* ... (o'zgarmagan) ... */ }
+        .print-button {
+            position: fixed; /* Sahifada qotib turadi */
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc); /* Bizning neon stilga mos rang */
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px; /* Yumaloq tugma */
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 194, 255, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 194, 255, 0.6);
+        }
+
+        /* ENG MUHIM QISM: Chop etishda tugmani yashirish */
+        @media print {
+            .print-button {
+                display: none !important;
+            }
+            /* Chop etishda rezyumening soyalarini olib tashlash */
+            .resume-wrapper {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        
+        <div class="dot-line-decoration decoration-left"></div>
+        <div class="dot-line-decoration decoration-right"></div>
+
+        <header class="header-section">
+            <h4 class="job-category" data-field="jobTitle">IT PROJECT MANAGER</h4>
+            <h1 class="main-name" data-field="fullName">GRETA</h1>
+        </header>
+
+        <div class="profile-photo-container">
+            <img src="images/avatar.png" alt="Profile Photo" class="profile-photo" data-field="profilePhoto"> 
+        </div>
+
+        
+        <div class="main-content-left">
+            <section class="main-section about-me">
+                <h3>Men haqimda</h3>
+                <p data-field="profileSummary">
+                    Bu yerda siz haqingizdagi ma'lumotlar bo'ladi...
+                </p>
+            </section>
+
+            <section class="main-section experience">
+                <h3>Tajriba</h3>
+                <div id="experience-list">
+                    </div>
+            </section>
+            
+            <section class="main-section projects">
+                <h3>Proyektlar</h3>
+                <div id="projects-list">
+                    </div>
+            </section>
+        </div>
+
+        
+        <div class="main-content-right">
+            <section class="main-section education">
+                <h3>Ta'lim</h3>
+                <div id="education-list">
+                    </div>
+            </section>
+            
+            <section class="main-section skills">
+                <h3>Ko'nikmalar</h3>
+                <ul id="skills-list">
+                    </ul>
+            </section>
+
+            <section class="main-section contact">
+                <h3>Bog'lanish uchun</h3>
+                <ul id="contact-list">
+                    <li>
+                        <span class="icon">✉️</span>
+                        <span data-field="email">hello@reallygreatsite.com</span>
+                    </li>
+                    <li>
+                        <span class="icon">📞</span>
+                        <span data-field="phone">+123-456-7890</span>
+                    </li>
+                    <li>
+                        <span class="icon">🌐</span>
+                        <span data-field="website">www.reallygreatsite.com</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+    </div>
+    <button class="print-button" id="download-btn" onclick="downloadPDF()">
+        🖨️ PDF Yuklab Olish
+    </button>
+    <script src="../populate.js"></script>
+    <script>
+        function downloadPDF() {
+            // Tugmani bosilmasin qilib qo'yamiz (ikki marta bosishni oldini olish)
+            const button = document.getElementById('download-btn');
+            button.innerHTML = "⏳ Yuklanmoqda...";
+            button.disabled = true;
+
+            // 1. Rezyumeni o'rab turgan asosiy elementni topamiz
+            const element = document.querySelector('.resume-wrapper');
+
+            // 2. Fayl nomini yaratamiz
+            // (Ismni rezyumedan o'qiymiz, agar topa olmasak 'Mening Rezyumem')
+            let fullName = "Mening_Rezyumem";
+            const nameElement = document.querySelector('[data-field="fullName"]');
+            if (nameElement && nameElement.textContent) {
+                fullName = nameElement.textContent.replace(/ /g, '_'); // Probellarni chiziqcha bilan almashtirish
+            }
+            const filename = `${fullName}_Resume.pdf`;
+
+            // 3. Konvertatsiya opsiyalari
+            const opt = {
+                margin:       0, // PDF da chekkada joy qoldirmaymiz
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 }, // Sifatli rasm
+                html2canvas:  { scale: 2 }, // Sifatni 2x oshirish
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' } // A4 format
+            };
+
+            // 4. Kutubxonani ishga tushiramiz
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Yuklab bo'lgandan keyin tugmani joyiga qaytaramiz
+                button.innerHTML = "💾 PDF Yuklab Olish";
+                button.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
